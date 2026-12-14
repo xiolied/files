@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# Format: "Label|URL"
+links=(
+  "youTube|https://www.youtube.com"
+  "gitHub|https://github.com"
+  "claude|https://claude.ai"
+  "gmail|https://mail.google.com"
+  "reddit|https://www.reddit.com"
+  "gemini|https://gemini.google.com/app"
+)
+
+# Show only the labels in dmenu
+choice=$(printf '%s\n' "${links[@]}" | cut -d'|' -f1 | dmenu -i -l 10 -p "Open:")
+
+# Exit if nothing selected (Esc pressed)
+[ -z "$choice" ] && exit 0
+
+# Find the matching URL and open it
+for entry in "${links[@]}"; do
+  label="${entry%%|*}"
+  url="${entry#*|}"
+  if [ "$label" = "$choice" ]; then
+    xdg-open "$url" >/dev/null 2>&1 &
+    exit 0
+  fi
+done

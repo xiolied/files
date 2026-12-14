@@ -1,0 +1,45 @@
+[window]
+opacity = 0.80
+blur = true
+dynamic_padding = true   # equivalent of foot's "pad=0x0 center"
+
+[window.padding]
+x = 0
+y = 0
+
+[font]
+size = 11
+
+[font.normal]
+family = "Iosevka Nerd Font"
+
+[scrolling]
+history = 1000   # foot's default scrollback; raise it if you prefer
+
+[colors.primary]
+foreground = "#cdcdcd"
+background = "#141415"
+
+[colors.normal]
+black   = "#141415"
+red     = "#d8647e"
+green   = "#7fa563"
+yellow  = "#e0a363"
+blue    = "#6e94b2"
+magenta = "#bb9dbd"
+cyan    = "#9bb4bc"
+white   = "#cdcdcd"
+
+[colors.bright]
+black   = "#606079"
+red     = "#c48282"
+green   = "#b4d4cf"
+yellow  = "#f3be7c"
+blue    = "#7e98e8"
+magenta = "#aeaed1"
+cyan    = "#90a0b5"
+white   = "#ffffff"
+
+[colors.selection]
+text = "#cdcdcd"
+background = "#333738"

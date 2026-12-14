@@ -1,0 +1,179 @@
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term foot
+set $menu dmenu_run -c -l 10
+
+
+exec --no-startup-id dunst
+exec_always --no-startup-id autotiling 
+exec --no-startup-id nm-applet
+exec --no-startup-id /usr/lib/xdg-desktop-portal-gtk
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+xwayland enable
+
+output * bg /home/oli/Pictures/Wallpapers/wallhaven-w5weqp_1920x1080.png fill
+### Input configuration
+
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+input type:keyboard {
+     repeat_delay 200
+     repeat_rate 35
+}
+
+                                        # Appearance #
+
+# class                 border  bg      text    indicator child_border
+client.focused          #7e98e8 #7e98e8 #141415 #7e98e8   #7e98e8
+client.focused_inactive #252530 #141415 #606079 #252530   #252530
+client.unfocused        #252530 #141415 #606079 #252530   #252530
+client.urgent           #d8647e #d8647e #141415 #d8647e   #d8647e
+client.placeholder      #141415 #141415 #606079 #141415   #141415
+client.background       #141415
+
+default_border pixel 2
+default_floating_border pixel 2
+
+# window rules
+for_window [class="org.gnome.Nautilus"] border pixel 2
+for_window [window_role="GtkFileChooserDialog"] floating enable, resize set 1100 700, move position center
+for_window [class="satty"] floating enable
+
+gaps inner 5
+
+
+# Basics:
+#
+bindsym $mod+b bar mode toggle
+bindsym $mod+Return exec $term
+bindsym $mod+w kill
+bindsym $mod+d exec $menu
+floating_modifier $mod normal
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Wanna quits?' -B 'Yes, exit sway' 'swaymsg exit'
+#
+# Moving around:
+# Move your focus around
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+# Move the focused window with the same, but add Shift
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+#
+# Workspaces:
+#
+    # Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+#
+# Layout stuff:
+#
+bindsym $mod+s layout stacking
+bindsym $mod+t layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+#
+# Scratchpad:
+#
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+#
+# Resizing containers:
+#
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+# Special keys to control media via playerctl
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioStop exec playerctl stop
+
+# Special keys to adjust brightness via brightnessctl
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+# Special key to take a screenshot with grim
+bindsym Print exec grim
+
+#
+# Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+bar {
+    id swaybar
+    position top
+    font Iosevka Nerd Font Bold 12
+    separator_symbol " | "
+    tray_output primary
+    tray_padding 4
+    status_command i3status
+    workspace_min_width 40
+
+    colors {
+        background #141415
+        statusline #cdcdcd
+        separator #666666
+
+        focused_workspace  #141415 #7e98e8 #141415
+        active_workspace   #141415 #5f676a #cdcdcd
+        inactive_workspace #141415 #222222 #cdcdcd
+        urgent_workspace   #141415 #d8647e #cdcdcd
+        binding_mode       #141415 #7e98e8 #141415
+    }
+
+}
+
+include /etc/sway/config.d/*
